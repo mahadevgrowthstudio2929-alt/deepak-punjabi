@@ -1,0 +1,511 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b0d">
+
+<title>Deepak Punjabi | Premium Cricket Analysis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #d71935;
+    --darkred: #790d20;
+    --black: #100b0d;
+    --white: #ffffff;
+    --gold: #e8bd76;
+}
+
+body {
+    min-height: 100svh;
+    background:
+    radial-gradient(circle at 50% 10%, #47101d 0%, transparent 40%),
+    radial-gradient(circle at 10% 90%, #300b16 0%, transparent 35%),
+    #090708;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Manrope', sans-serif;
+    overflow: hidden;
+    color: white;
+    padding: 12px;
+}
+
+/* Ambient background */
+
+.ambient {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: var(--red);
+    filter: blur(150px);
+    opacity: .13;
+    border-radius: 50%;
+    animation: ambient 7s infinite alternate ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes ambient {
+    from { transform: translate(-100px,-80px); }
+    to { transform: translate(100px,100px); }
+}
+
+/* Floating currency */
+
+.currency {
+    position: fixed;
+    color: #e8bd76;
+    opacity: .12;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    pointer-events: none;
+    animation: float 9s infinite ease-in-out;
+}
+
+.c1 { top: 12%; left: 9%; font-size: 35px; }
+.c2 { top: 23%; right: 8%; font-size: 28px; animation-delay: 2s; }
+.c3 { bottom: 16%; left: 13%; font-size: 32px; animation-delay: 3s; }
+.c4 { bottom: 20%; right: 12%; font-size: 40px; animation-delay: 1s; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(12deg); }
+}
+
+/* Main Card */
+
+.card {
+    width: 100%;
+    max-width: 390px;
+    position: relative;
+    padding: 25px 21px 17px;
+    border-radius: 27px;
+
+    background:
+    linear-gradient(145deg, rgba(255,255,255,.09), transparent 45%),
+    linear-gradient(160deg, #1c1115, #100b0d 75%);
+
+    border: 1px solid rgba(232,189,118,.38);
+
+    box-shadow:
+    0 0 35px rgba(215,25,53,.17),
+    0 25px 80px rgba(0,0,0,.65),
+    inset 0 0 25px rgba(255,255,255,.025);
+
+    text-align: center;
+    z-index: 2;
+
+    animation: appear .9s ease-out;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Top Label */
+
+.topline {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 13px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff304f;
+    box-shadow: 0 0 10px #ff304f;
+    animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .3; }
+}
+
+.topline span:last-child {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    font-weight: 800;
+}
+
+/* Logo */
+
+.logo-box {
+    width: 108px;
+    height: 108px;
+    margin: 0 auto 13px;
+    padding: 4px;
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #f4d59e, #a30d29, #f4d59e);
+
+    box-shadow:
+    0 0 20px rgba(215,25,53,.35),
+    0 0 35px rgba(232,189,118,.12);
+
+    position: relative;
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #130c0f;
+    display: block;
+}
+
+/* Branding */
+
+.brand {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 7vw, 31px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+
+    background: linear-gradient(90deg, #fff, #f1d29f, #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 25px rgba(232,189,118,.13);
+}
+
+.subtitle {
+    color: #e2b8a9;
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-top: 7px;
+}
+
+/* Divider */
+
+.divider {
+    width: 65%;
+    height: 1px;
+    margin: 17px auto;
+    background: linear-gradient(90deg, transparent, #c18b61, transparent);
+}
+
+/* Description */
+
+.description {
+    font-size: 11px;
+    color: #d0c4c6;
+    line-height: 1.7;
+    max-width: 290px;
+    margin: 0 auto 16px;
+}
+
+/* Floating highlight cards */
+
+.highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 17px;
+}
+
+.highlight {
+    padding: 11px 7px;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+
+    border: 1px solid rgba(255,255,255,.09);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    font-size: 10px;
+    font-weight: 800;
+    color: #f4eeee;
+
+    transition: .3s;
+    animation: cardFloat 4s infinite ease-in-out;
+}
+
+.highlight:nth-child(2) { animation-delay: .5s; }
+.highlight:nth-child(3) { animation-delay: 1s; }
+.highlight:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes cardFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+.highlight:hover {
+    border-color: var(--gold);
+}
+
+.icon {
+    font-size: 16px;
+}
+
+/* Experience */
+
+.experience {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+    margin-bottom: 17px;
+
+    border-radius: 11px;
+    background: rgba(215,25,53,.09);
+    border: 1px solid rgba(215,25,53,.25);
+}
+
+.exp-number {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.exp-text {
+    text-align: left;
+    font-size: 9px;
+    color: #e4d4d4;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    font-weight: 800;
+}
+
+/* CTA */
+
+.join-btn {
+    width: 100%;
+    padding: 15px 12px;
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(110deg, #9e1029, #e51c3e, #a40e29);
+
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+
+    cursor: pointer;
+    box-shadow: 0 7px 25px rgba(215,25,53,.32);
+
+    transition: .3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.join-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+    transform: skewX(-25deg);
+    animation: shine 3.5s infinite;
+}
+
+@keyframes shine {
+    100% { left: 150%; }
+}
+
+.join-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(215,25,53,.5);
+}
+
+.join-btn:active {
+    transform: scale(.97);
+}
+
+.cta-sub {
+    font-size: 9px;
+    color: #bcaeae;
+    margin-top: 9px;
+    letter-spacing: .4px;
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 18px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #827579;
+}
+
+.footer span {
+    color: var(--gold);
+}
+
+/* Small screen optimization */
+
+@media(max-height: 720px) {
+    .card {
+        padding: 17px 19px 13px;
+    }
+
+    .logo-box {
+        width: 82px;
+        height: 82px;
+        margin-bottom: 9px;
+    }
+
+    .divider {
+        margin: 11px auto;
+    }
+
+    .description {
+        margin-bottom: 11px;
+    }
+
+    .highlight {
+        padding: 8px 5px;
+    }
+
+    .highlights {
+        margin-bottom: 11px;
+    }
+
+    .experience {
+        margin-bottom: 11px;
+        padding: 7px;
+    }
+
+    .footer {
+        margin-top: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient"></div>
+
+<!-- Floating Currency Elements -->
+
+<div class="currency c1">₹</div>
+<div class="currency c2">$</div>
+<div class="currency c3">€</div>
+<div class="currency c4">₹</div>
+
+<main class="card">
+
+    <div class="topline">
+        <div class="live-dot"></div>
+        <span>THE PREMIUM CRICKET DESK</span>
+    </div>
+
+    <!-- Channel Logo -->
+
+    <div class="logo-box">
+        <img src="logo.png" alt="Deepak Punjabi Logo">
+    </div>
+
+    <!-- Branding -->
+
+    <h1 class="brand">DEEPAK PUNJABI</h1>
+
+    <div class="subtitle">
+        CRICKET ANALYSIS & REPORTS
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="description">
+        A sharper perspective on the game.
+        Detailed match insights, premium reports
+        and a smarter approach to cricket analysis.
+    </p>
+
+    <!-- Highlights -->
+
+    <div class="highlights">
+
+        <div class="highlight">
+            <span class="icon">🎯</span>
+            Accuracy Focus
+        </div>
+
+        <div class="highlight">
+            <span class="icon">🏆</span>
+            Winning Analysis
+        </div>
+
+        <div class="highlight">
+            <span class="icon">📊</span>
+            Premium Reports
+        </div>
+
+        <div class="highlight">
+            <span class="icon">⚡</span>
+            Match Insights
+        </div>
+
+    </div>
+
+    <!-- Experience -->
+
+    <div class="experience">
+        <div class="exp-number">08+</div>
+
+        <div class="exp-text">
+            YEARS OF CRICKET EXPERIENCE<br>
+            KNOWLEDGE • RESEARCH • ANALYSIS
+        </div>
+    </div>
+
+    <!-- Telegram CTA -->
+
+    <button class="join-btn" onclick="joinTelegram()">
+        JOIN THE PREMIUM COMMUNITY →
+    </button>
+
+    <div class="cta-sub">
+        🔥 Get closer to the game. Explore the insights.
+    </div>
+
+    <div class="footer">
+        INDEPENDENT CRICKET ANALYSIS <span>✦</span> PREMIUM COMMUNITY
+    </div>
+
+</main>
+
+<script>
+function joinTelegram() {
+    const telegramURL = "https://t.me/+GysxqhsZ7DZiYzU1";
+
+    window.open(telegramURL, "_blank", "noopener,noreferrer");
+}
+</script>
+
+</body>
+</html>
+```
